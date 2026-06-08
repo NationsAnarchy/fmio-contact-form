@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Contact form</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5/dist/vue.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vee-validate@4.15.1/dist/vee-validate.iife.min.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <main>
+        <div class="form-card">
+          <h1>Contact Us</h1>
+
+          <form @submit.prevent="submitForm" novalidate>
+            <div class="form-row-inline">
+              <div class="form-row">
+                <label for="firstName"
+                  >First Name <span class="asterisk">*</span></label
+                >
+                <input
+                  v-model="formValues.firstName"
+                  id="firstName"
+                  type="text"
+                  :class="{ 'input-error': errors.firstName }"
+                  aria-describedby="firstName-error"
+                  @blur="validateField('firstName')"
+                />
+                <p
+                  v-if="errors.firstName"
+                  class="error-msg"
+                  id="firstName-error"
+                  role="alert"
+                >
+                  {{ errors.firstName }}
+                </p>
+              </div>
+
+              <div class="form-row">
+                <label for="lastName"
+                  >Last Name <span class="asterisk">*</span></label
+                >
+                <input
+                  v-model="formValues.lastName"
+                  id="lastName"
+                  type="text"
+                  :class="{ 'input-error': errors.lastName }"
+                  aria-describedby="lastName-error"
+                  @blur="validateField('lastName')"
+                />
+                <p
+                  v-if="errors.lastName"
+                  class="error-msg"
+                  id="lastName-error"
+                  role="alert"
+                >
+                  {{ errors.lastName }}
+                </p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="email"
+                >Email Address <span class="asterisk">*</span></label
+              >
+              <input
+                v-model="formValues.email"
+                id="email"
+                type="text"
+                :class="{ 'input-error': errors.email }"
+                aria-describedby="email-error"
+                @blur="validateField('email')"
+              />
+              <p
+                v-if="errors.email"
+                class="error-msg"
+                id="email-error"
+                role="alert"
+              >
+                {{ errors.email }}
+              </p>
+            </div>
+
+            <div class="form-row">
+              <fieldset class="form-fieldset">
+                <legend class="form-legend">
+                  Query Type <span class="asterisk">*</span>
+                </legend>
+                <div
+                  class="radio-group"
+                  @change="formValues.queryType = $event.target.value; validateField('queryType')"
+                >
+                  <label
+                    class="radio-label"
+                    :class="{ selected: formValues.queryType === 'general' }"
+                  >
+                    <input
+                      type="radio"
+                      value="general"
+                      name="queryType"
+                      aria-describedby="queryType-error"
+                    />
+                    General Enquiry
+                  </label>
+                  <label
+                    class="radio-label"
+                    :class="{ selected: formValues.queryType === 'support' }"
+                  >
+                    <input
+                      type="radio"
+                      value="support"
+                      name="queryType"
+                      aria-describedby="queryType-error"
+                    />
+                    Support Request
+                  </label>
+                </div>
+                <p
+                  v-if="errors.queryType"
+                  class="error-msg"
+                  id="queryType-error"
+                  role="alert"
+                >
+                  {{ errors.queryType }}
+                </p>
+              </fieldset>
+            </div>
+
+            <div class="form-row">
+              <label for="message"
+                >Message <span class="asterisk">*</span></label
+              >
+              <textarea
+                v-model="formValues.message"
+                id="message"
+                :class="{ 'input-error': errors.message }"
+                aria-describedby="message-error"
+                @blur="validateField('message')"
+              ></textarea>
+              <p
+                v-if="errors.message"
+                class="error-msg"
+                id="message-error"
+                role="alert"
+              >
+                {{ errors.message }}
+              </p>
+            </div>
+
+            <div class="form-row">
+              <div class="checkbox-wrapper">
+                <input
+                  v-model="formValues.consent"
+                  id="consent"
+                  type="checkbox"
+                  true-value="yes"
+                  false-value=""
+                  aria-describedby="consent-error"
+                  @change="validateField('consent')"
+                />
+                <label for="consent">
+                  I consent to being contacted by the team
+                  <span class="asterisk">*</span>
+                </label>
+              </div>
+              <p
+                v-if="errors.consent"
+                class="error-msg"
+                id="consent-error"
+                role="alert"
+              >
+                {{ errors.consent }}
+              </p>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+          </form>
+        </div>
+      </main>
+
+      <!-- Success Toast -->
+      <div v-if="showSuccess" class="toast" role="status" aria-live="polite">
+        <div class="toast-header">
+          <img src="./assets/images/icon-success-check.svg" alt="" />
+          Message Sent!
+        </div>
+        <div class="toast-body">
+          Thanks for completing the form. We'll be in touch soon!
+        </div>
+      </div>
+
+      <footer class="attribution">
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+          >Frontend Mentor</a
+        >. Coded by
+        <a
+          href="https://www.frontendmentor.io/profile/NationsAnarchy"
+          target="_blank"
+          >Phúc (Scott) Nguyễn</a
+        >.
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

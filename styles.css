@@ -1,0 +1,267 @@
+/* ---------- CSS CUSTOM PROPERTIES (from style-guide.md) ---------- */
+:root {
+  /* Primary */
+  --green-200: hsl(148, 38%, 91%);
+  --green-600: hsl(169, 82%, 27%);
+  --red: hsl(0, 66%, 54%);
+
+  /* Neutral */
+  --white: hsl(0, 0%, 100%);
+  --grey-500: hsl(186, 15%, 59%);
+  --grey-900: hsl(187, 24%, 22%);
+}
+
+/* ---------- RESET & BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Karla", sans-serif;
+  font-size: 100%;
+  background-color: var(--green-200);
+  color: var(--grey-900);
+  margin: 0;
+  min-height: 100vh;
+}
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.form-card {
+  background: var(--white);
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 37.5rem;
+  width: 100%;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+}
+.form-card h1 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+.form-row {
+  margin-bottom: 1.25rem;
+}
+.form-row-inline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 37.5rem) {
+  .form-row-inline {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+.asterisk {
+  color: var(--green-600);
+  margin-left: 0.25rem;
+}
+
+/* ---------- LABELS ---------- */
+label {
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- INPUTS ---------- */
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-family: "Karla", sans-serif;
+  font-size: 1rem;
+  border: 0.0625rem solid var(--grey-500);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input[type="text"]:hover,
+input[type="email"]:hover,
+textarea:hover {
+  cursor: pointer;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 0.125rem hsla(169, 82%, 27%, 0.2);
+}
+.input-error {
+  border-color: var(--red) !important;
+}
+.input-error:focus {
+  box-shadow: 0 0 0 0.125rem hsla(0, 66%, 54%, 0.2) !important;
+}
+textarea {
+  min-height: 6.25rem;
+  resize: vertical;
+}
+
+/* ---------- RADIO GROUP ---------- */
+.radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 37.5rem) {
+  .radio-group {
+    grid-template-columns: 1fr;
+  }
+}
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  border: 0.0625rem solid var(--grey-500);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+.radio-label:hover {
+  border-color: var(--green-600);
+}
+.radio-label.selected {
+  background-color: var(--green-200);
+  border-color: var(--green-600);
+}
+.radio-label input[type="radio"] {
+  accent-color: var(--green-600);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- CHECKBOX ---------- */
+.checkbox-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.checkbox-wrapper input[type="checkbox"] {
+  accent-color: var(--green-600);
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  cursor: pointer;
+}
+.checkbox-wrapper label {
+  font-weight: 400;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+/* ---------- FIELDSET / LEGEND ---------- */
+fieldset.form-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+legend.form-legend {
+  font-size: 0.875rem;
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- ERROR MESSAGE ---------- */
+.error-msg {
+  color: var(--red);
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+}
+
+/* ---------- SUBMIT BUTTON ---------- */
+.submit-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--green-600);
+  color: var(--white);
+  font-family: "Karla", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+.submit-btn:hover {
+  background: hsl(169, 82%, 20%);
+}
+.submit-btn:active {
+  transform: scale(0.99);
+}
+.submit-btn:focus-visible {
+  box-shadow: 0 0 0 0.1875rem hsla(169, 82%, 27%, 0.4);
+}
+
+/* ---------- SUCCESS TOAST ---------- */
+.toast {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--grey-900);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  max-width: 28.125rem;
+  width: 90%;
+  animation: slideDown 0.35s ease-out;
+}
+.toast-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.toast-body {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ---------- ATTRIBUTION ---------- */
+.attribution {
+  margin-top: auto;
+  padding-block: 1rem 0;
+  font-size: 0.6875rem;
+  text-align: center;
+}
+.attribution a {
+  color: var(--green-600);
+}
